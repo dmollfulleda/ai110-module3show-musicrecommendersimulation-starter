@@ -17,8 +17,7 @@ Replace this paragraph with your own summary of what your version does.
 
 ## How The System Works
 
-Explain your design in plain language.
-
+Real-world streaming apps combine collaborative filtering (patterns across millions of listeners' plays, skips, and playlists) with deep audio embeddings and session context. By contrast, this CLI-first simulation uses **content-based filtering** over explicit song attributes and user preferences.
 Some prompts to answer:
 
 - What features does each `Song` use in your system
@@ -27,7 +26,10 @@ Some prompts to answer:
 - How does your `Recommender` compute a score for each song
 - How do you choose which songs to recommend
 
-You can include a simple diagram or bullet list if helpful.
+- Song stores, id, tile, artist, genre, mood, energy, tempo_bpm, valence, dancability, and acousticness.
+- UserProfile stores the target's tase values, such as genre, mood, and target energy.
+- Score_Song increases points when the songs match the user's preferred genre and mood
+- The recommender will score every song in the catalog from highest to lowest off of the results recommended from you.
 
 ---
 
@@ -70,16 +72,18 @@ You can add more tests in `tests/test_recommender.py`.
 
 Paste a sample of your recommender's output here as a text block so a reader can see what it produces:
 
+```=== Default (Pop/Happy): {'genre': 'pop', 'mood': 'happy', 'energy': 0.8} ===
+  1. Sunrise City by Neon Echo [pop | happy | energy=0.82] - Score: 3.98
+     Because: genre match (+2.00), mood match (+1.00), energy proximity (+0.98)
+  2. Gym Hero by Max Pulse [pop | intense | energy=0.93] - Score: 2.87
+     Because: genre match (+2.00), energy proximity (+0.87)
+  3. Rooftop Lights by Indigo Parade [indie pop | happy | energy=0.76] - Score: 1.96
+     Because: mood match (+1.00), energy proximity (+0.96)
+  4. Night Drive Loop by Neon Echo [synthwave | moody | energy=0.75] - Score: 0.95
+     Because: energy proximity (+0.95)
+  5. Velvet Pulse by Solstice Club [house | energetic | energy=0.88] - Score: 0.92
+     Because: energy proximity (+0.92)
 ```
-# e.g.:
-# User profile: genre=indie, mood=chill, energy=low
-# Recommendations:
-#   1. ...
-#   2. ...
-#   3. ...
-```
-
-**Screenshot or video** *(optional)*: <!-- Insert a screenshot or demo video link here -->
 
 ---
 
@@ -91,6 +95,10 @@ Use this section to document the experiments you ran. For example:
 - What happened when you added tempo or valence to the score
 - How did your system behave for different types of users
 
+- Changing the weight on genre will lower the genre bonus and double the energy's weight, making the rankings more sensitive to energy and mood rather than genre alone.
+- Adding valence or tempo would either boost upbeat tracks rather than moodier tracks, while tempo matches along the pace.
+- Upon the use of other users it would change its resuts to their listings.
+
 ---
 
 ## Limitations and Risks
@@ -99,11 +107,9 @@ Summarize some limitations of your recommender.
 
 Examples:
 
-- It only works on a tiny catalog
-- It does not understand lyrics or language
-- It might over favor one genre or mood
-
-You will go deeper on this in your model card.
+- Operates on a small static CSV catalog rather than millions of tracks or real-time listening streams.
+- Does not account for collaborative listening behavior, lyrics, language, recency, or user skips.
+- Exact string matching (==) on genre and mood misses near-matches and can over-favor genres with more tracks or higher point weights.
 
 ---
 
