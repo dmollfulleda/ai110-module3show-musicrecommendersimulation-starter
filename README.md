@@ -121,8 +121,7 @@ Read and complete `model_card.md`:
 
 Write 1 to 2 paragraphs here about what you learned:
 
-- about how recommenders turn data into predictions
-- about where bias or unfairness could show up in systems like this
-
+Building this simulation has showed me how a reccomender turns raw attributes and user preferences into ranked predictions through explicing scoring rules and ranking. Even a simple formula combining these points for genre and mood matches with closeness in energy.
+Bias and unfairness can emerge from both dataset imbalances and rigid matching rules. When certain genres or moods are overrepresented or missing in a catalog, exact string matching can miss close matches or let high-weighted attributes crowd out other good fits, reinforcing filter bubbles and overlooking less-represented tracks or artists.
 
 
