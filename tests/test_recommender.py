@@ -1,4 +1,12 @@
-from src.recommender import Song, UserProfile, Recommender
+from src.recommender import (
+    Recommender,
+    Song,
+    UserProfile,
+    load_songs,
+    recommend_songs,
+    score_song,
+)
+
 
 def make_small_recommender() -> Recommender:
     songs = [
@@ -41,7 +49,6 @@ def test_recommend_returns_songs_sorted_by_score():
     results = rec.recommend(user, k=2)
 
     assert len(results) == 2
-    # Starter expectation: the pop, happy, high energy song should score higher
     assert results[0].genre == "pop"
     assert results[0].mood == "happy"
 
@@ -59,3 +66,18 @@ def test_explain_recommendation_returns_non_empty_string():
     explanation = rec.explain_recommendation(user, song)
     assert isinstance(explanation, str)
     assert explanation.strip() != ""
+
+
+def test_load_and_recommend_songs_from_csv():
+    songs = load_songs("data/songs.csv")
+    assert len(songs) >= 10
+    assert isinstance(songs[0]["energy"], float)
+    assert isinstance(songs[0]["id"], int)
+
+    score, reasons = score_song({"genre": "pop", "mood": "happy", "energy": 0.8}, songs[0])
+    assert score > 3.0
+    assert len(reasons) >= 2
+
+    recs = recommend_songs({"genre": "lofi", "mood": "chill", "energy": 0.35}, songs, k=3)
+    assert len(recs) == 3
+    assert recs[0][1] >= recs[1][1] >= recs[2][1]
